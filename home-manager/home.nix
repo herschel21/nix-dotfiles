@@ -31,6 +31,27 @@
     };
   };
 
+  programs.bash = {
+    enable = true;
+    historySize = 10000;
+    shellAliases = {
+      ll = "ls -alF --color=auto";
+      gst = "git status";
+      glg = "git log --stat";
+      hms = "home-manager switch";
+    };
+    initExtra = ''
+      PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
+      '';
+  };
+
+  programs.fzf.enable = true;       # Ctrl+R = fuzzy history search
+
+  programs.direnv = {               # auto-load per-project tools
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   # The home.packages option allows you to install Nix packages into your
   # environment.
   #home.packages = [
