@@ -6,16 +6,17 @@
   home.stateVersion = "26.11"; # Don't change, even after updates.
 
     home.packages = with pkgs; [
-# CLI
-    ripgrep
+      # CLI
+      ripgrep
       fd
       htop
       tmux
       jq
       unzip
       zellij
+      tree
 
-# Neovim and what its plugins need
+      # Neovim and what its plugins need
       neovim
       tree-sitter
       xclip
@@ -27,7 +28,7 @@
       wl-clipboard              # clipboard on Wayland
       nerd-fonts.martian-mono   # icons
 
-# Embedded tools
+      # Embedded tools
       cmake
       ninja
       gdb
@@ -35,7 +36,7 @@
       picocom                   # serial console
       dtc                       # device tree compiler
       bear                      # compile_commands.json for clangd
-      ];
+    ];
 
   fonts.fontconfig.enable = true;
 
@@ -57,11 +58,17 @@
       name = "harshelm";
       email = "harshelm@vayavyalabs.com";
     };
+    settings.core.editor = "nvim";
+    settings.init.defaultBranch = "main";
+    settings.push.autoSetupRemote = true;
+    settings.pull.rebase = true;
+    settings.branch.sort = "-committerdate";
   };
 
   programs.bash = {
     enable = true;
-    historySize = 10000;
+    historySize = 100000;
+    historyControl = ["ignoredups" "erasedups"]
     shellAliases = {
       ls = "ls --color=auto";
       grep = "grep --color=auto";
