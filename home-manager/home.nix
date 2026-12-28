@@ -139,7 +139,34 @@
       enable = true;
       settings = {
         add_newline = false;
-        directory.truncation_length = 4;
+        format = "$hostname$directory$git_branch$git_state$git_status$env_var$nix_shell$cmd_duration$line_break$character";
+
+        directory = {
+          truncation_length = 4;
+          truncate_to_repo = false;
+          style = "bold purple";
+        };
+
+        git_branch = {
+          format = "[$symbol$branch]($style) ";
+          style = "bold purple";
+        };
+
+        git_status = {
+          style = "bold yellow";
+          ahead = "⇡$count";
+          behind = "⇣$count";
+          diverged = "⇡$ahead_count⇣$behind_count";
+        };
+
+        nix_shell.format = "[nix]($style) ";
+
+        # Cross-build target, shown only when ARCH is set
+        env_var.ARCH = {
+          format = "[$env_value]($style) ";
+          style = "bold red";
+        };
+
         cmd_duration.min_time = 5000; # show time for commands over 5s
         nodejs.disabled = true;
         python.disabled = true;
