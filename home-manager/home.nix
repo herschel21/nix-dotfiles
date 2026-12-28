@@ -47,6 +47,10 @@
   xdg.configFile."zellij".source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/dotfiles/zellij-configuration/zellij";
 
+  # Nix config lives in its own repo, cloned by bootstrap.sh
+  xdg.configFile."home-manager".source = config.lib.file.mkOutOfStoreSymlink
+   "${config.home.homeDirectory}/dotfiles/nix-dotfiles/home-manager";
+
   programs.git = {
     enable = true;
     settings.user = {
@@ -67,7 +71,7 @@
       gst = "git status";
       glg = "git log --stat";
       gd = "git diff";
-      hms = "home-manager switch --flake ~/dotfiles/nix-dotfiles/home-manager";
+      hms = "home-manager switch";
     };
     initExtra = ''
       [ -z "$TMUX" ] && export TERM=xterm-256color
