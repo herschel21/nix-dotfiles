@@ -17,6 +17,7 @@
 
 # Neovim and what its plugins need
       neovim
+      tree-sitter
       gcc
       gnumake
       nodejs
