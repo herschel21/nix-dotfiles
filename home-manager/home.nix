@@ -37,9 +37,13 @@
 
   fonts.fontconfig.enable = true;
 
-# Neovim config lives in its own repo, cloned by bootstrap.sh
+  # Neovim config lives in its own repo, cloned by bootstrap.sh
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/dotfiles/nvim-configuration/nvim";
+
+  # Zellij config lives in its own repo, cloned by bootstrap.sh
+  xdg.configFile."zellij".source = config.lib.file.mkOutOfStoreSymlink
+    "${config.home.homeDirectory}/dotfiles/zellij-configuration/zellij";
 
   programs.git = {
     enable = true;
@@ -64,7 +68,6 @@
       hms = "home-manager switch --flake ~/nix-dotfiles/home-manager";
     };
     initExtra = ''
-      PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
       [ -z "$TMUX" ] && export TERM=xterm-256color
       '';
   };
@@ -119,14 +122,35 @@
       nnoremap <C-s> :w<CR>
       inoremap <C-s> <Esc>:w<CR>
       '';
-  };
+    };
 
-  programs.fzf.enable = true;       # Ctrl+R = fuzzy history search
+    programs.fzf.enable = true;       # Ctrl+R = fuzzy history search
+    programs.bat.enable = true;       # 'bat file' = cat with colors 
+    programs.delta = {                # readable git diffs
+      enable = true;
+      enableGitIntegration = true;
+      options = {
+        line-numbers = true;
+        navigate = true;
+      };
+    };
+
+    programs.starship = {
+      enable = true;
+      settings = {
+        add_newline = false;
+        directory.truncation_length = 4;
+        cmd_duration.min_time = 5000; # show time for commands over 5s
+        nodejs.disabled = true;
+        python.disabled = true;
+        package.disabled = true;
+      };
+    };
 
     programs.direnv = {               # auto-load per-project tools
       enable = true;
       nix-direnv.enable = true;
     };
 
-  programs.home-manager.enable = true;
+    programs.home-manager.enable = true;
 }
