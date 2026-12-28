@@ -68,7 +68,7 @@
   programs.bash = {
     enable = true;
     historySize = 100000;
-    historyControl = ["ignoredups" "erasedups"]
+    historyControl = ["ignoredups" "erasedups"];
     shellAliases = {
       ls = "ls --color=auto";
       grep = "grep --color=auto";
