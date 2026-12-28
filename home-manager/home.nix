@@ -150,10 +150,10 @@
 
     programs.starship = {
       enable = true;
-      hostname.ssh_symbol = "";
       settings = {
         add_newline = false;
         format = "$hostname$directory$git_branch$git_state$git_status$env_var$nix_shell$cmd_duration$line_break$character";
+        hostname.ssh_symbol = "";
 
         directory = {
           truncation_length = 4;
