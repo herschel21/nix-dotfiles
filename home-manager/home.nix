@@ -5,39 +5,39 @@
   home.homeDirectory = "/home/shanks";
   home.stateVersion = "26.11"; # Don't change, even after updates.
 
-  home.packages = with pkgs; [
-    # CLI
+    home.packages = with pkgs; [
+# CLI
     ripgrep
-    fd
-    htop
-    tmux
-    jq
-    unzip
-    zellij
+      fd
+      htop
+      tmux
+      jq
+      unzip
+      zellij
 
-    # Neovim and what its plugins need
-    neovim
-    gcc
-    gnumake
-    nodejs
-    python3
-    xsel                      # clipboard on X11
-    wl-clipboard              # clipboard on Wayland
-    nerd-fonts.martian-mono   # icons
+# Neovim and what its plugins need
+      neovim
+      gcc
+      gnumake
+      nodejs
+      python3
+      xsel                      # clipboard on X11
+      wl-clipboard              # clipboard on Wayland
+      nerd-fonts.martian-mono   # icons
 
-    # Embedded tools
-    cmake
-    ninja
-    gdb
-    openocd                   # flash and debug boards
-    picocom                   # serial console
-    dtc                       # device tree compiler
-    bear                      # compile_commands.json for clangd
-  ];
+# Embedded tools
+      cmake
+      ninja
+      gdb
+      openocd                   # flash and debug boards
+      picocom                   # serial console
+      dtc                       # device tree compiler
+      bear                      # compile_commands.json for clangd
+      ];
 
   fonts.fontconfig.enable = true;
 
-  # Neovim config lives in its own repo, cloned by bootstrap.sh
+# Neovim config lives in its own repo, cloned by bootstrap.sh
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/dotfiles/nvim-configuration/nvim";
 
@@ -53,22 +53,80 @@
     enable = true;
     historySize = 10000;
     shellAliases = {
+      ls = "ls --color=auto";
+      grep = "grep --color=auto";
       ll = "ls -alF --color=auto";
+
+# Git related
       gst = "git status";
       glg = "git log --stat";
+      gd = "git diff";
       hms = "home-manager switch --flake ~/nix-dotfiles/home-manager";
     };
     initExtra = ''
       PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[0m\]\$ '
-    '';
+      [ - z "$TMUX" ] && export TERM=xterm-256color
+      '';
+  };
+
+  programs.vim = {
+    enable = true;
+    plugins = [ pkgs.vimPlugins.vim-nix ];
+    extraConfig = ''
+      set nocompatible
+      set encoding=utf-8
+
+      " UI
+      set number
+      set ruler
+      set showcmd
+      set cursorline
+      set showmatch
+      set laststatus=2
+
+      " Indentation
+      set expandtab
+      set tabstop=2
+      set shiftwidth=2
+      set softtabstop=2
+      set autoindent
+      set smartindent
+
+      " Search
+      set ignorecase
+      set smartcase
+      set incsearch
+      set hlsearch
+
+      " Editing
+      set backspace=indent,eol,start
+      set hidden
+      set nowrap
+      set scrolloff=5
+
+      " Syntax highlighting
+      syntax on
+      filetype plugin indent on
+
+      " Nix files
+      autocmd FileType nix setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+      autocmd FileType nix setlocal commentstring=#\ %s
+
+      " Clear search highlighting
+      nnoremap <Esc><Esc> :nohlsearch<CR>
+
+      " Save shortcut
+      nnoremap <C-s> :w<CR>
+      inoremap <C-s> <Esc>:w<CR>
+      '';
   };
 
   programs.fzf.enable = true;       # Ctrl+R = fuzzy history search
 
-  programs.direnv = {               # auto-load per-project tools
-    enable = true;
-    nix-direnv.enable = true;
-  };
+    programs.direnv = {               # auto-load per-project tools
+      enable = true;
+      nix-direnv.enable = true;
+    };
 
   programs.home-manager.enable = true;
 }
