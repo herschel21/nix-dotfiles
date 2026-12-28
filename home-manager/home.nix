@@ -67,7 +67,7 @@
       gst = "git status";
       glg = "git log --stat";
       gd = "git diff";
-      hms = "home-manager switch --flake ~/nix-dotfiles/home-manager";
+      hms = "home-manager switch --flake ~/dotfiles/nix-dotfiles/home-manager";
     };
     initExtra = ''
       [ -z "$TMUX" ] && export TERM=xterm-256color

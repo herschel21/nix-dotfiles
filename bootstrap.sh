@@ -3,6 +3,9 @@
 # Ubuntu gets only what Nix needs to install. All tools come from home.nix.
 set -eo pipefail
 
+GITHUB=https://github.com/herschel21
+DOTFILES=~/dotfiles
+
 # 1. Bare minimum on Ubuntu
 sudo apt-get update
 sudo apt-get install -y curl xz-utils
@@ -19,16 +22,17 @@ grep -qs flakes ~/.config/nix/nix.conf ||
 # Git from Nix, only for this script
 PATH="$(nix build --no-link --print-out-paths 'nixpkgs#git^out')/bin:$PATH"
 
-# 3. Configs from GitHub
-GITHUB=https://github.com/herschel21
-[ -d ~/nix-dotfiles ] || git clone "$GITHUB/nix-dotfiles.git" ~/nix-dotfiles
-[ -d ~/dotfiles/nvim-configuration ] ||
-  git clone "$GITHUB/nvim-configuration.git" ~/dotfiles/nvim-configuration &&
-  git checkout release-1.1
-[ -d ~/dotfiles/zellij-configuration ] || git clone "$GITHUB/zellij-configuration.git" ~/dotfiles/zellij-configuration
+# 3. Configs from GitHub, all inside ~/dotfiles
+clone() {  # clone <repo> <branch>
+  [ -d "$DOTFILES/$1" ] || git clone -b "$2" "$GITHUB/$1.git" "$DOTFILES/$1"
+}
+mkdir -p "$DOTFILES"
+clone nix-dotfiles main
+clone nvim-configuration release-1.1
+clone zellij-configuration main
 
 # 4. Everything in home.nix
-nix run home-manager/master -- switch --flake ~/nix-dotfiles/home-manager -b "backup-$(date +%s)"
+nix run home-manager/master -- switch --flake "$DOTFILES/nix-dotfiles/home-manager" -b "backup-$(date +%s)"
 
 # 5. Hardware access: only Ubuntu itself can grant this (needs one reboot)
 sudo usermod -aG dialout,plugdev "$USER"
