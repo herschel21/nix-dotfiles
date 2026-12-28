@@ -23,7 +23,8 @@ PATH="$(nix build --no-link --print-out-paths 'nixpkgs#git^out')/bin:$PATH"
 GITHUB=https://github.com/herschel21
 [ -d ~/nix-dotfiles ] || git clone "$GITHUB/nix-dotfiles.git" ~/nix-dotfiles
 [ -d ~/dotfiles/nvim-configuration ] ||
-  git clone "$GITHUB/nvim-configuration.git" ~/dotfiles/nvim-configuration
+  git clone "$GITHUB/nvim-configuration.git" ~/dotfiles/nvim-configuration &&
+  git checkout release-1.1
 [ -d ~/dotfiles/zellij-configuration ] || git clone "$GITHUB/zellij-configuration.git" ~/dotfiles/zellij-configuration
 
 # 4. Everything in home.nix
