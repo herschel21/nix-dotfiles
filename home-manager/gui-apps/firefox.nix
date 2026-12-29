@@ -9,6 +9,19 @@ let
       install_url = "https://addons.mozilla.org/firefox/downloads/latest/${id}/latest.xpi";
     };
   };
+
+  # Same for every profile
+  commonSettings = {
+    # New tab / home page: only search and weather
+    "browser.newtabpage.activity-stream.feeds.topsites" = false;               # Shortcuts
+    "browser.newtabpage.activity-stream.feeds.section.topstories" = false;     # Stories
+    "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;        # Support Firefox
+    "browser.newtabpage.activity-stream.showSponsored" = false;                # Support Firefox
+    "browser.newtabpage.activity-stream.feeds.section.highlights" = false;     # Recent Activity
+    "browser.newtabpage.activity-stream.widgets.lists.enabled" = false;        # Lists widget
+    "browser.newtabpage.activity-stream.widgets.focusTimer.enabled" = false;   # Timer widget
+    "browser.newtabpage.activity-stream.showWeather" = true;                   # Weather
+  };
 in
 {
   targets.genericLinux.enable = true;   # Nix GUI apps on Ubuntu: graphics, app menu
@@ -26,11 +39,13 @@ in
       id = 0;
       name = "Work";
       isDefault = true;   # opens when you just run firefox
+      settings = commonSettings;
     };
 
     profiles.personal = {
       id = 1;
       name = "Personal";
+      settings = commonSettings;
     };
   };
 
