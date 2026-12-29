@@ -1,7 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  imports = [ ./gui-apps/firefox.nix ];
+  imports = [
+    ./gui-apps/firefox.nix 
+    ./zsh.nix
+  ];
 
   home.username = "harshelm";
   home.homeDirectory = "/home/harshelm";
