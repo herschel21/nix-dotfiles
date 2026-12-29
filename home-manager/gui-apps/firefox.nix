@@ -21,22 +21,5 @@ in
       "{d7742d87-e61d-4b78-b8a1-b469842139fa}" # vimium
     ]);
 
-    profiles.personal = {
-      id = 0;             # each profile needs its own number
-      isDefault = false;
-      settings = {
-        "browser.startup.page" = 3;              # reopen last tabs
-        "browser.aboutConfig.showWarning" = false;
-      };
-    };
-
-    profiles.work = {
-      id = 1;
-      isDefault = true;
-      settings = {
-        "browser.startup.page" = 3;
-        "browser.aboutConfig.showWarning" = false;
-      };
-    };
   };
 }
