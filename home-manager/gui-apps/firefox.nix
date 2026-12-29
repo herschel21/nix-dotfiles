@@ -21,5 +21,16 @@ in
       "{d7742d87-e61d-4b78-b8a1-b469842139fa}" # vimium
     ]);
 
+    # Profiles: switch with 'firefox -P Personal' or about:profiles
+    profiles.work = {
+      id = 0;
+      name = "Work";
+      isDefault = true;   # opens when you just run firefox
+    };
+
+    profiles.personal = {
+      id = 1;
+      name = "Personal";
+    };
   };
 }
