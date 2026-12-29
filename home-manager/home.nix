@@ -2,7 +2,11 @@
 
 {
   imports = [
-    ./gui-apps/firefox.nix 
+    # Applications
+    ./gui-apps/firefox.nix    # Browser
+    ./gui-apps/ghostty.nix    # Terminal Emulator 
+
+    # Shell
     ./zsh.nix
   ];
 
