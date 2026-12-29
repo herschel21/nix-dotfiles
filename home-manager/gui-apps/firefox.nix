@@ -33,4 +33,19 @@ in
       name = "Personal";
     };
   };
+
+  # Default browser: links from other apps open in Firefox (Work profile)
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = builtins.listToAttrs (map
+      (type: { name = type; value = "firefox.desktop"; })
+      [
+        "text/html"
+        "application/xhtml+xml"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+        "x-scheme-handler/about"
+        "x-scheme-handler/unknown"
+      ]);
+  };
 }
