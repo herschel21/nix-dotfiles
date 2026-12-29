@@ -56,4 +56,10 @@ EOF
   sudo apparmor_parser -r /etc/apparmor.d/nix-firefox
 fi
 
+# Remove Ubuntu's Firefox, only if Nix one works and old one was never used
+if [ -x ~/.nix-profile/bin/firefox ] && [ ! -d ~/snap/firefox ] &&
+   snap list firefox >/dev/null 2>&1; then
+  sudo snap remove firefox
+fi
+
 echo "Done. Reboot once."
