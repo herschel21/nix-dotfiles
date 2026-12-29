@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  imports = [ ./gui-apps/firefox.nix ];
+
   home.username = "shanks";
   home.homeDirectory = "/home/shanks";
   home.stateVersion = "26.11"; # Don't change, even after updates.

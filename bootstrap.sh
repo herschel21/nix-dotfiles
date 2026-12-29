@@ -39,4 +39,21 @@ sudo usermod -aG dialout,plugdev "$USER"
 sudo cp -L ~/.nix-profile/etc/udev/rules.d/60-openocd.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules
 
+# 6. Firefox from Nix: graphics drivers and sandbox
+GPU_SETUP=~/.nix-profile/bin/non-nixos-gpu-setup
+if [ -x "$GPU_SETUP" ]; then
+  sudo "$GPU_SETUP"
+fi
+if [ -e /etc/apparmor.d/abi/4.0 ]; then   # Ubuntu 24.04 and newer
+  sudo tee /etc/apparmor.d/nix-firefox >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nix-firefox /nix/store/*-firefox-*/{bin,lib/firefox}/{,.}firefox* flags=(unconfined) {
+  userns,
+}
+EOF
+  sudo apparmor_parser -r /etc/apparmor.d/nix-firefox
+fi
+
 echo "Done. Reboot once."
