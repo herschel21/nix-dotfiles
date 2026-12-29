@@ -29,6 +29,8 @@
       unzip
       zellij
       tree
+      tio
+      speedcrunch
 
       # Neovim and what its plugins need
       neovim
