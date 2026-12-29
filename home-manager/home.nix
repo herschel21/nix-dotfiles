@@ -7,6 +7,11 @@
   home.homeDirectory = "/home/shanks";
   home.stateVersion = "26.11"; # Don't change, even after updates.
 
+  nixpkgs.config.allowUnfreePredicate = pkg;
+    builtins.elem (pkg.pname or "") [ "claude-code" ];
+
+  programs.claude-code.enable = true;
+
     home.packages = with pkgs; [
       # CLI
       ripgrep
