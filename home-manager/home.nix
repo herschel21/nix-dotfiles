@@ -28,7 +28,6 @@
       ripgrep
       fd
       htop
-      tmux
       jq
       unzip
       zellij
@@ -51,16 +50,12 @@
       gnumake
       nodejs
       python3
-      xsel                      # clipboard on X11
-      wl-clipboard              # clipboard on Wayland
-      nerd-fonts.martian-mono   # icons
 
       # Embedded tools
       cmake
       ninja
       gdb
       openocd                   # flash and debug boards
-      picocom                   # serial console
       dtc                       # device tree compiler
       bear                      # compile_commands.json for clangd
     ];
