@@ -36,6 +36,13 @@
       tio
       speedcrunch
 
+      # Rust
+      cargo
+      rustc
+      clippy
+      rustfmt
+      rust-analyzer
+
       # Neovim and what its plugins need
       neovim
       tree-sitter
