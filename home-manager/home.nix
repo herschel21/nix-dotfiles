@@ -13,6 +13,10 @@
   home.username = "harshelm";
   home.homeDirectory = "/home/harshelm";
   home.stateVersion = "26.11"; # Don't change, even after updates.
+  home.sessionVariables = {
+    EDITOR="nvim";
+    SUDO_EDITOR="${config.home.profileDirectory}/bin/nvim";
+  };
 
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (pkg.pname or "") [ "claude-code" ];
@@ -89,6 +93,7 @@
       ls = "ls --color=auto";
       grep = "grep --color=auto";
       ll = "ls -alF --color=auto";
+      se = "sudoedit";
 
 # Git related
       gst = "git status";

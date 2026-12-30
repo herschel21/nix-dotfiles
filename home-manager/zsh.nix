@@ -4,7 +4,10 @@
   programs.zsh = {
     enable = true;
     defaultKeymap = "emacs";                      # normal line editing, not vi mode
-    shellAliases = config.programs.bash.shellAliases;   # same aliases as bash
+
+    shellAliases = config.programs.bash.shellAliases // {
+      se = "SUDO_EDITOR=$HOME/.nix-profile/bin/nvim sudoedit";
+    };
 
     autosuggestion.enable = true;                 # grey suggestion, accept with right arrow
     syntaxHighlighting.enable = true;             # wrong command names turn red
