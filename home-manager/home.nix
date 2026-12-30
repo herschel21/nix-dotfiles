@@ -100,6 +100,7 @@
       glg = "git log --stat";
       gd = "git diff";
       hms = "home-manager switch";
+      kshell = "nix develop --profile ~/.local/state/nix/profiles/kernel ~/dotfiles/nix-dotfiles/home-manager#kernel -c zsh";
     };
     initExtra = ''
       [ -z "$TMUX" ] && export TERM=xterm-256color

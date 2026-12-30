@@ -8,10 +8,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Only for kernel builds (nixos-26.11). Fixed commit, so updates never change the compiler.
+    nixpkgs-kernel.url = "github:NixOS/nixpkgs/c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684";
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    { nixpkgs, home-manager, nixpkgs-kernel, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -26,6 +29,10 @@
 
         # Optionally use extraSpecialArgs
         # to pass through arguments to home.nix
+      };
+
+      devShells.${system}.kernel = import ./shells/kernel.nix {
+        pkgs = nixpkgs-kernel.legacyPackages.${system};
       };
     };
 }
