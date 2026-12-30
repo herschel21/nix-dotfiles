@@ -17,7 +17,6 @@
     EDITOR="nvim";
     SUDO_EDITOR="${config.home.profileDirectory}/bin/nvim";
   };
-  home.sessionPath = [ "$HOME/.cargo/bin" ];
 
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (pkg.pname or "") [ "claude-code" ];
