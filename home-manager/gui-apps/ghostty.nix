@@ -14,7 +14,10 @@
       # Font
       font-family = "JetBrainsMono Nerd Font";
       font-size = 12;
-      font-feature = [ "calt" "liga" ];
+      font-feature = [
+        "calt"
+        "liga"
+      ];
       adjust-cell-height = "10%";
 
       # Window
@@ -32,7 +35,7 @@
       mouse-hide-while-typing = true;
 
       # Shell
-      command = lib.getExe pkgs.zsh;       # open zsh, login shell stays bash
+      command = lib.getExe pkgs.zsh; # open zsh, login shell stays bash
       shell-integration = "zsh";
       shell-integration-features = "no-cursor,sudo,title,ssh-env";
 

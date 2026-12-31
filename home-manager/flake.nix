@@ -14,7 +14,12 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, nixpkgs-kernel, ... }:
+    {
+      nixpkgs,
+      home-manager,
+      nixpkgs-kernel,
+      ...
+    }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};

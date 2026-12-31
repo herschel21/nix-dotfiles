@@ -8,10 +8,27 @@ in
 pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
     cross.gcc13
-    gnumake flex bison bc perl python3 pkg-config
-    cpio kmod rsync lz4 dtc qemu python3Packages.dtschema
+    gnumake
+    flex
+    bison
+    bc
+    perl
+    python3
+    pkg-config
+    cpio
+    kmod
+    rsync
+    lz4
+    dtc
+    qemu
+    python3Packages.dtschema
   ];
-  buildInputs = with pkgs; [ openssl elfutils ncurses zlib ];
+  buildInputs = with pkgs; [
+    openssl
+    elfutils
+    ncurses
+    zlib
+  ];
   hardeningDisable = [ "all" ];
 
   ARCH = "arm64";
