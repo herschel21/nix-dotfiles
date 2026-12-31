@@ -1,4 +1,5 @@
-# ARM64 Linux kernel builds with GCC 13. Open with: kshell
+# ARM64 Linux kernel builds. Open with: kshell
+# The cross compiler is GCC 13; host tools use the default GCC of nixpkgs-kernel.
 { pkgs }:
 
 let
@@ -8,7 +9,6 @@ pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
     cross.gcc13
     gnumake flex bison bc perl python3 pkg-config
-    openssl elfutils ncurses zlib
     cpio kmod rsync lz4 dtc qemu python3Packages.dtschema
   ];
   buildInputs = with pkgs; [ openssl elfutils ncurses zlib ];

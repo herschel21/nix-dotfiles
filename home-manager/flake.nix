@@ -31,6 +31,9 @@
         # to pass through arguments to home.nix
       };
 
+      # Used by bootstrap.sh, so a fresh install gets the version in flake.lock
+      packages.${system}.home-manager = home-manager.packages.${system}.home-manager;
+
       devShells.${system}.kernel = import ./shells/kernel.nix {
         pkgs = nixpkgs-kernel.legacyPackages.${system};
       };

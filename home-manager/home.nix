@@ -58,6 +58,19 @@
       openocd                   # flash and debug boards
       dtc                       # device tree compiler
       bear                      # compile_commands.json for clangd
+
+      # Documents: used by the LaTeX and PlantUML plugins in Neovim
+      evince                    # PDF viewer
+      plantuml
+      jdk
+      texliveMedium
+      (writeShellApplication {  # called by tex.nvim with the .tex file
+        name = "compile_latex";
+        runtimeInputs = [ texliveMedium ];
+        text = ''
+          exec latexmk -pdf -interaction=nonstopmode -halt-on-error "$@"
+        '';
+      })
     ];
 
   fonts.fontconfig.enable = true;
@@ -104,9 +117,6 @@
       hms = "home-manager switch";
       kshell = "nix develop --profile ~/.local/state/nix/profiles/kernel ~/dotfiles/nix-dotfiles/home-manager#kernel -c zsh";
     };
-    initExtra = ''
-      [ -z "$TMUX" ] && export TERM=xterm-256color
-      '';
   };
 
   programs.vim = {

@@ -32,7 +32,8 @@ clone nvim-configuration release-1.1
 clone zellij-configuration main
 
 # 4. Everything in home.nix
-nix run home-manager/master -- switch --flake "$DOTFILES/nix-dotfiles/home-manager" -b "backup-$(date +%s)"
+HM_FLAKE="$DOTFILES/nix-dotfiles/home-manager"
+nix run "$HM_FLAKE#home-manager" -- switch --flake "$HM_FLAKE" -b "backup-$(date +%s)"
 
 # 5. Hardware access: only Ubuntu itself can grant this (needs one reboot)
 sudo usermod -aG dialout,plugdev "$USER"
